@@ -1,0 +1,45 @@
+from langchain_text_splitters import RecursiveCharacterTextSplitter, Language
+from langchain_community.document_loaders import PyPDFLoader
+
+text = """
+class Student:
+    def __init__(self, name, age, grade):
+        self.name = name
+        self.age = age
+        self.grade = grade  # Grade is a float (like 8.5 or 9.2)
+
+    def get_details(self):
+        return self.name"
+
+    def is_passing(self):
+        return self.grade >= 6.0
+
+
+# Example usage
+student1 = Student("Aarav", 20, 8.2)
+print(student1.get_details())
+
+if student1.is_passing():
+    print("The student is passing.")
+else:
+    print("The student is not passing.")
+
+"""
+
+loader = PyPDFLoader(
+    file_path='dl-curriculum.pdf'
+)
+
+docs = loader.load()
+
+splitter = RecursiveCharacterTextSplitter.from_language(
+    chunk_size=200,
+    chunk_overlap=0,
+    language=Language.PYTHON
+)
+
+result = splitter.split_text(text)
+
+print(len(result))
+
+print(result[0])
